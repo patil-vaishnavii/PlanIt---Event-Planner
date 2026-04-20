@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index_style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="nav-content">
+        <h2>Plan<span>It</span></h2>
+        <a href="/events" class="nav-btn">View All Events</a>
+    </div>
+</header>
+
+<main class="dashboard-container">
+    <div class="dashboard">
+
+        <section class="form-card">
+            <div class="card-header">
+                <h2>When is your next Event?</h2>
+                <p>Fill in the details to launch your next project.</p>
+            </div>
+
+            <form action="/create_event" method="POST" class="event-form">
+
+                <div class="input-group">
+                    <label>Event Name</label>
+                    <input type="text" name="event_name" placeholder="e.g. Annual Tech Summit" required>
+                </div>
+
+                <div class="grid-inputs">
+                    <div class="input-group">
+                        <label>Event Type</label>
+                        <input type="text" name="event_type" placeholder="Seminar, Workshop..." required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Status</label>
+                        <select name="status">
+                            <option value="pending">Pending</option>
+                            <option value="ongoing">Ongoing</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Faculty Co-ordinator</label>
+                    <input type="text" name="coordinator_name" placeholder="Full Name" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Student Co-ordinators</label>
+                    <input type="text" name="volunteers" 
+                           placeholder="e.g. John, Sneha, Rahul" required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Create Event
+                </button>
+
+            </form>
+        </section>
+
+        <section class="info-card">
+            <h2>Streamline your <br>Management</h2>
+            <p class="subtitle">
+                Everything you need to organize successful events 
+                in one intuitive interface.
+            </p>
+
+            <div class="feature-list">
+
+                <div class="feature-item">
+                    <span class="icon">📌</span>
+                    <div>
+                        <strong>Add New Events</strong>
+                        <p>Quickly draft and deploy new event pages.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span class="icon">👥</span>
+                    <div>
+                        <strong>Assign Volunteers</strong>
+                        <p>Manage your team roles effectively.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span class="icon">📊</span>
+                    <div>
+                        <strong>Track Status</strong>
+                        <p>Real-time updates on event progress.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+</main>
+
+</body>
+</html>

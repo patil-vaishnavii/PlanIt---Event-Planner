@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Events</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h1 class="page-title">All Events</h1>
+
+<div class="container">
+  {% for event in events %}
+
+  <div class="card">
+    <div class="card-header">
+      <h2>{{ event.event_name }}</h2>
+      <span class="status {{ event.status }}">{{ event.status }}</span>
+    </div>
+
+    <p><b>Type:</b> {{ event.event_type }}</p>
+    <p><b>Coordinator:</b> {{ event.coordinator_name }}</p>
+    <p><b>Volunteers:</b> {{ event.volunteers | join(', ') }}</p>
+
+    <div class="actions">
+      <a href="/edit_event/{{event._id}}" class="btn edit">Edit</a>
+      <a href="/delete_event/{{event._id}}" class="btn delete">Delete</a>
+    </div>
+  </div>
+
+  {% endfor %}
+</div>
+
+</body>
+</html>
