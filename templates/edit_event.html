@@ -1,36 +1,134 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>Edit Event</title>
-  </head>
-  <body>
-    <h1>Edit Event</h1>
+<head>
+  <title>Edit Event</title>
+
+  <style>
+    body{
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    .page-title{
+      text-align: center;
+      margin-top: 20px;
+      color: #333;
+    }
+
+    .container{
+      width: 85%;
+      margin: auto;
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card{
+      width: 450px;
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    label{
+      font-weight: 600;
+      color: #333;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input, select{
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus{
+      border-color: #4a6cf7;
+      outline: none;
+    }
+
+    .actions{
+      margin-top: 15px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn{
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn.update{
+      background: #4a6cf7;
+    }
+
+    .btn.update:hover{
+      background: #3a56d4;
+    }
+
+    .btn.cancel{
+      background: #e74c3c;
+    }
+
+    .btn.cancel:hover{
+      background: #c0392b;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<h1 class="page-title">Edit Event</h1>
+
+<div class="container">
+  <div class="card">
 
     <form action="/update_event/{{event._id}}" method="POST">
 
-    <label>Event Name:</label>
-    <input type="text" name="event_name" value="{{event.event_name}}" required><br><br>
+      <label>Event Name:</label>
+      <input type="text" name="event_name" value="{{event.event_name}}" required>
 
-    <label>Event Type:</label>
-    <input type="text" name="event_type" value="{{event.event_type}}" required><br><br>
-    
-    <label>Coordinator:</label>
-    <input type="text" name="coordinator_name" value="{{event.coordinator_name}}" required><br><br>
+      <label>Event Type:</label>
+      <input type="text" name="event_type" value="{{event.event_type}}" required>
+      
+      <label>Faculty Coordinator:</label>
+      <input type="text" name="coordinator_name" 
+             value="{{event.coordinators | join(', ')}}" required>
 
-    <label>Volunteers:</label>
-    <input type="text" name="volunteers" 
-           value="{{event.volunteers | join(', ')}}"><br><br>
+      <label>Volunteers:</label>
+      <input type="text" name="volunteers" 
+             value="{{event.volunteers | join(', ')}}">
 
-    <label>Status:</label>
-    <select name="status">
-      <option value="pending" {% if event.status=='pending' %}selected{% endif %}>Pending</option>
-      <option value="ongoing" {% if event.status=='ongoing' %}selected{% endif %}>Ongoing</option>
-      <option value="upcoming" {% if event.status=='upcoming' %}selected{% endif %}>Upcoming</option>
-      <option value="completed" {% if event.status=='completed' %}selected{% endif %}>Completed</option>
-    </select><br><br>
-    
-    <button type="submit">Update Event</button>
+      <label>Status:</label>
+      <select name="status">
+        <option value="pending" {% if event.status=='pending' %}selected{% endif %}>Pending</option>
+        <option value="ongoing" {% if event.status=='ongoing' %}selected{% endif %}>Ongoing</option>
+        <option value="upcoming" {% if event.status=='upcoming' %}selected{% endif %}>Upcoming</option>
+        <option value="completed" {% if event.status=='completed' %}selected{% endif %}>Completed</option>
+      </select>
+
+      <div class="actions">
+        <button type="submit" class="btn update">Update</button>
+        <a href="/events" class="btn cancel">Cancel</a>
+      </div>
 
     </form>
-  </body>
+
+  </div>
+</div>
+
+</body>
 </html>

@@ -20,18 +20,25 @@ def home():
 def create_event():
     event_name = request.form['event_name']
     event_type = request.form['event_type']
-    coordinator_name = request.form['coordinator_name']
+    coordinator_name = request.form.get('coordinator_name')
     volunteers = request.form.get('volunteers')
 
-    # split volunteers by comma
-    volunteers_list = [v.strip() for v in volunteers.split(",")] if volunteers else []
+    coordinator_list = []
+    if coordinator_name:
+        coordinator_list = [c.strip() for c in coordinator_name.split(",") if c.strip()]
+
+    volunteers_list = []
+    if volunteers:
+        volunteers_list = [v.strip() for v in volunteers.split(",") if v.strip()]
+
+    
 
     status = request.form['status']
 
     collection.insert_one({
         "event_name": event_name,
         "event_type": event_type,
-        "coordinator_name": coordinator_name,
+        "coordinators": coordinator_list,
         "volunteers": volunteers_list,
         "status": status
     })
@@ -85,6 +92,17 @@ def update_event(id):
 
     return redirect(url_for('show_events'))
 
+@app.route("/events/<event_id>/team", methods=["GET"])
+def team_dashboard(event_id):
+    event = collection.find_one({"_id": ObjectId(event_id)})
+    if not event:
+        return "Event not found", 404
+    return render_template("Team.html", event=event)
+
+
+@app.route("/events/<event_id>/register")
+def register(event_id):
+    return f"Registration Page for {event_id}"
 
 if __name__ == '__main__':
     app.run(debug=True)
